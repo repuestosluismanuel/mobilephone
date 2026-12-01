@@ -1263,6 +1263,10 @@
   /* Foto entera (sin recortar): lo que sobra a los costados queda en blanco. */
   .cel-foto img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
   .cel-foto:has(img:not(.sin-foto)) { background: #fff; }
+  /* La foto (o el carrusel) ocupa justo el recuadro cuadrado: así Safari/iPhone no lo agranda ni la corre. */
+  .cel-foto { overflow: hidden; }
+  .cel-foto > img:not(.sin-foto), .cel-foto > .cel-fotos { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cel-fotos img { min-width: 0; height: 100%; }
   .cel-foto img.sin-foto { width: 38%; height: auto; object-fit: contain; opacity: .5; background: none; }
   .cel-badges { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
   .cel-badge { font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: .28rem .55rem; border-radius: 999px; background: rgba(0,0,0,.7); border: 1px solid rgba(255,255,255,.15); }
