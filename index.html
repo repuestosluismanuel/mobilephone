@@ -1260,8 +1260,10 @@
   .cel-card { background: var(--gris-medio); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s ease, border-color .25s ease; }
   .cel-card:hover { transform: translateY(-4px); border-color: rgba(22,119,255,0.45); }
   .cel-foto { position: relative; aspect-ratio: 1 / 1; background: radial-gradient(circle at 50% 40%, rgba(22,119,255,0.18), transparent 65%), #000; display: grid; place-items: center; }
-  .cel-foto img { width: 100%; height: 100%; object-fit: cover; }
-  .cel-foto img.sin-foto { width: 38%; height: auto; object-fit: contain; opacity: .5; }
+  /* Foto entera (sin recortar): lo que sobra a los costados queda en blanco. */
+  .cel-foto img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .cel-foto:has(img:not(.sin-foto)) { background: #fff; }
+  .cel-foto img.sin-foto { width: 38%; height: auto; object-fit: contain; opacity: .5; background: none; }
   .cel-badges { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
   .cel-badge { font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: .28rem .55rem; border-radius: 999px; background: rgba(0,0,0,.7); border: 1px solid rgba(255,255,255,.15); }
   .cel-badge--azul { background: var(--azul); border-color: var(--azul); }
