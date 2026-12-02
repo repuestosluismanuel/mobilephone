@@ -1359,6 +1359,8 @@
     #acGrid .btn-consultar { padding: .4rem .2rem; font-size: .62rem; letter-spacing: 0; white-space: normal; line-height: 1.15; }
   }
 </style>
+<!-- Estadísticas de la web (LM Gestión) -->
+<script defer src="https://gestion.lmtecnologia.com.ar/w.js" data-empresa="e0008943-0c00-47f4-bc2d-b60e1de2942b"></script>
 </head>
 <body id="inicio">
 
@@ -1623,6 +1625,7 @@
         cuerpo.querySelectorAll('.cel-miniaturas button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       }));
       cuerpo.querySelector('a[href*="wa.me"]').addEventListener('click', () => trackWhatsApp('accesorio'));
+      if (window.lmStats) lmStats('producto', { tipo: 'accesorio', id: a.id, nombre: a.nombre, dentro: cuerpo });
       document.getElementById('acCompartir').addEventListener('click', async (e) => {
         const link = location.origin + '/accesorios#' + a.id;
         try { await navigator.clipboard.writeText(link); e.target.textContent = '¡Link copiado!'; } catch (_) { e.target.textContent = link; }

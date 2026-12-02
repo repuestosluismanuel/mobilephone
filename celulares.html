@@ -1387,6 +1387,8 @@
   .predictivo li b { color: #1677ff; font-weight: 700; }
   .predictivo li:hover, .predictivo li[aria-selected="true"] { background: #eef4ff; }
 </style>
+<!-- Estadísticas de la web (LM Gestión) -->
+<script defer src="https://gestion.lmtecnologia.com.ar/w.js" data-empresa="e0008943-0c00-47f4-bc2d-b60e1de2942b"></script>
 </head>
 <body id="inicio">
 
@@ -1754,6 +1756,7 @@
         cuerpo.querySelectorAll('.cel-miniaturas button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       }));
       cuerpo.querySelector('a[href*="wa.me"]').addEventListener('click', () => trackWhatsApp('celular'));
+      if (window.lmStats) lmStats('producto', { tipo: 'celular', id: c.id, nombre: c.nombre, dentro: cuerpo });
       document.getElementById('celCompartir').addEventListener('click', async (e) => {
         const link = location.origin + '/celulares#' + c.id;
         try { await navigator.clipboard.writeText(link); e.target.textContent = '¡Link copiado!'; } catch (_) { e.target.textContent = link; }
