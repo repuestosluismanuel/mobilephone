@@ -38,18 +38,28 @@
   a:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
 
   /* Reloj digital de siete segmentos: los apagados quedan apenas visibles, como en una pantalla real. */
-  .reloj { margin-top: 1.6rem; max-width: 36rem; padding: 1.1rem clamp(.8rem, 4vw, 1.6rem) 1rem; border: 1px solid #1d55a8; border-radius: 20px; background: #05080f; }
-  .reloj h2 { font-family: var(--display); font-weight: 700; font-size: 1.05rem; text-align: center; color: #fff; }
-  .digital { display: flex; justify-content: center; margin-top: .9rem; }
+  .reloj { flex: 0 1 310px; min-width: 0; margin-top: 2.2rem; padding: .8rem .9rem .75rem; border: 1px solid #1d55a8; border-radius: 16px; background: #05080f; }
+  .reloj h2 { font-family: var(--display); font-weight: 700; font-size: .95rem; text-align: center; color: #fff; }
+  .cabeza { display: flex; align-items: center; justify-content: space-between; gap: clamp(.8rem, 3vw, 2rem); }
+  .digital { display: flex; justify-content: center; margin-top: .65rem; }
   .digital div { flex: 2 1 0; text-align: center; }
   .digital .num { display: flex; gap: 11%; transform: skewX(-5deg); }
   .digital svg { display: block; flex: 1 1 0; min-width: 0; overflow: visible; }
   .digital polygon { fill: #111c30; transition: fill .12s linear; }
   .digital .on { fill: #4FA3FF; filter: drop-shadow(0 0 5px rgba(22,119,255,.75)); }
-  .digital small { display: block; margin-top: .6rem; font-size: .82rem; font-weight: 600; color: #b9c6da; }
-  .digital i { flex: .62 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24%; transform: skewX(-5deg); margin-bottom: 1.85rem; }
-  .digital i::before, .digital i::after { content: ''; width: 7px; height: 7px; border-radius: 2px; background: #4FA3FF; }
+  .digital small { display: block; margin-top: .4rem; font-size: .75rem; font-weight: 600; color: #b9c6da; }
+  .digital i { flex: .62 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24%; transform: skewX(-5deg); margin-bottom: 1.5rem; }
+  .digital i::before, .digital i::after { content: ''; width: 4px; height: 4px; border-radius: 1px; background: #4FA3FF; }
   .digital.medio i { opacity: .3; }
+  /* Celular: el reloj sigue al costado del título, en dos renglones. */
+  @media (max-width: 600px) {
+    .reloj { flex: 0 1 150px; padding: .6rem .7rem .55rem; }
+    .reloj h2 { font-size: .8rem; line-height: 1.25; }
+    .digital { display: grid; grid-template-columns: 1fr 10px 1fr; row-gap: .45rem; margin-top: .5rem; }
+    .digital i:nth-of-type(2) { display: none; }
+    .digital small { margin-top: .25rem; font-size: .72rem; }
+    .digital i { margin-bottom: 1.2rem; }
+  }
   @media (prefers-reduced-motion: reduce) { .digital.medio i { opacity: 1; } .digital polygon { transition: none; } }
 
   .primero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; margin-top: 1.8rem; border: 2px solid #1d55a8; border-radius: 22px; background: #111317; overflow: hidden; }
@@ -104,10 +114,8 @@
 </div></header>
 
 <main class="wrap">
+  <div class="cabeza">
   <h1>Sorteo <span>Gratis</span></h1>
-  <p class="intro vigente">Esta Navidad sorteamos cuatro premios en vivo por Instagram. Participás sin comprar nada.</p>
-  <p class="intro terminado">La participación cerró el 23/12 a las 23:59. El sorteo es en vivo el 24/12 a las 12 del mediodía y los ganadores se anuncian en @mobilephone.ar.</p>
-
   <section class="reloj" id="reloj" role="timer" hidden>
     <h2 id="reloj-titulo">Te queda para participar</h2>
     <div class="digital" id="digital" aria-hidden="true">
@@ -117,6 +125,9 @@
       <div><span class="num" data-r="s"></span><small>seg</small></div>
     </div>
   </section>
+  </div>
+  <p class="intro vigente">Esta Navidad sorteamos cuatro premios en vivo por Instagram. Participás sin comprar nada.</p>
+  <p class="intro terminado">La participación cerró el 23/12 a las 23:59. El sorteo es en vivo el 24/12 a las 12 del mediodía y los ganadores se anuncian en @mobilephone.ar.</p>
 
   <section class="primero">
     <div>
