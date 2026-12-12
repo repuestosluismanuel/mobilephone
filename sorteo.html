@@ -2,7 +2,7 @@
 <!--
   Mobile Phone — Sorteo de Navidad (mobilephone.com.ar/sorteo)
   Acá llevan la franja y las tarjetas de la web y del seguimiento de reparaciones.
-  El cierre se cambia en sorteo.js; las fechas que ve el cliente, en «.fechas» y en «.intro.terminado».
+  El cierre se cambia en sorteo.js y en el reloj (final de esta página); las fechas que ve el cliente, en «.fechas» y en «.intro.terminado».
 -->
 <html lang="es-AR">
 <head>
@@ -36,6 +36,21 @@
   h1 span { display: block; width: fit-content; margin-top: .06em; padding: .02em .2em .08em; border-radius: .16em; background: var(--azul-osc); transform: rotate(-3deg); }
   .intro { margin-top: 1.6rem; max-width: 34rem; font-size: 1.08rem; color: #d7dbe2; }
   a:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+
+  /* Reloj digital de siete segmentos: los apagados quedan apenas visibles, como en una pantalla real. */
+  .reloj { margin-top: 1.6rem; max-width: 36rem; padding: 1.1rem clamp(.8rem, 4vw, 1.6rem) 1rem; border: 1px solid #1d55a8; border-radius: 20px; background: #05080f; }
+  .reloj h2 { font-family: var(--display); font-weight: 700; font-size: 1.05rem; text-align: center; color: #fff; }
+  .digital { display: flex; justify-content: center; margin-top: .9rem; }
+  .digital div { flex: 2 1 0; text-align: center; }
+  .digital .num { display: flex; gap: 11%; transform: skewX(-5deg); }
+  .digital svg { display: block; flex: 1 1 0; min-width: 0; overflow: visible; }
+  .digital polygon { fill: #111c30; transition: fill .12s linear; }
+  .digital .on { fill: #4FA3FF; filter: drop-shadow(0 0 5px rgba(22,119,255,.75)); }
+  .digital small { display: block; margin-top: .6rem; font-size: .82rem; font-weight: 600; color: #b9c6da; }
+  .digital i { flex: .62 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24%; transform: skewX(-5deg); margin-bottom: 1.85rem; }
+  .digital i::before, .digital i::after { content: ''; width: 7px; height: 7px; border-radius: 2px; background: #4FA3FF; }
+  .digital.medio i { opacity: .3; }
+  @media (prefers-reduced-motion: reduce) { .digital.medio i { opacity: 1; } .digital polygon { transition: none; } }
 
   .primero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; margin-top: 1.8rem; border: 2px solid #1d55a8; border-radius: 22px; background: #111317; overflow: hidden; }
   .primero div { padding: 1.8rem; }
@@ -93,6 +108,16 @@
   <p class="intro vigente">Esta Navidad sorteamos cuatro premios en vivo por Instagram. Participás sin comprar nada.</p>
   <p class="intro terminado">La participación cerró el 23/12 a las 23:59. El sorteo es en vivo el 24/12 a las 12 del mediodía y los ganadores se anuncian en @mobilephone.ar.</p>
 
+  <section class="reloj" id="reloj" role="timer" hidden>
+    <h2 id="reloj-titulo">Te queda para participar</h2>
+    <div class="digital" id="digital" aria-hidden="true">
+      <div><span class="num" data-r="d"></span><small>días</small></div><i></i>
+      <div><span class="num" data-r="h"></span><small>horas</small></div><i></i>
+      <div><span class="num" data-r="m"></span><small>min</small></div><i></i>
+      <div><span class="num" data-r="s"></span><small>seg</small></div>
+    </div>
+  </section>
+
   <section class="primero">
     <div>
       <span class="puesto">1.º premio</span>
@@ -135,5 +160,37 @@
   <a href="https://www.instagram.com/mobilephone.ar/" target="_blank" rel="noopener">@mobilephone.ar</a><br>
   Foto del iPhone 11: Ahmadkurdi44, <a href="https://commons.wikimedia.org/wiki/File:IPhone_11_RED.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>, recortada.
 </div></footer>
+<script>
+  // Reloj en vivo: primero hasta que cierra la participación y después hasta el sorteo. Se oculta al empezar el vivo.
+  (function () {
+    const CIERRE = Date.parse('2026-12-24T00:00:00-03:00'), VIVO = Date.parse('2026-12-24T12:00:00-03:00');
+    const reloj = document.getElementById('reloj'), titulo = document.getElementById('reloj-titulo');
+    // Segmentos a-g de cada dígito y cuáles se prenden del 0 al 9.
+    const SEG = ['5.4,4.5 9.9,0 40.1,0 44.6,4.5 40.1,9 9.9,9', '45.5,5.4 50,9.9 50,39.6 45.5,44.1 41,39.6 41,9.9', '45.5,45.9 50,50.4 50,80.1 45.5,84.6 41,80.1 41,50.4', '5.4,85.5 9.9,81 40.1,81 44.6,85.5 40.1,90 9.9,90', '4.5,45.9 9,50.4 9,80.1 4.5,84.6 0,80.1 0,50.4', '4.5,5.4 9,9.9 9,39.6 4.5,44.1 0,39.6 0,9.9', '5.4,45 9.9,40.5 40.1,40.5 44.6,45 40.1,49.5 9.9,49.5'];
+    const PRENDE = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'];
+    const digital = document.getElementById('digital');
+    digital.querySelectorAll('.num').forEach((n) => { n.innerHTML = ('<svg viewBox="0 0 50 90">' + SEG.map((p) => '<polygon points="' + p + '"/>').join('') + '</svg>').repeat(2); });
+    const dos = (n) => String(n).padStart(2, '0');
+    const poner = (k, v) => digital.querySelectorAll('[data-r=' + k + '] svg').forEach((svg, i) => {
+      const prende = PRENDE[dos(v)[i]];
+      [...svg.children].forEach((p, j) => p.classList.toggle('on', prende.includes('abcdefg'[j])));
+    });
+    function tic() {
+      const ahora = Date.now(), abierto = ahora < CIERRE;
+      document.documentElement.classList.toggle('con-sorteo', abierto);
+      document.documentElement.classList.toggle('sin-sorteo', !abierto);
+      const seg = Math.ceil(((abierto ? CIERRE : VIVO) - ahora) / 1000);
+      reloj.hidden = seg <= 0;
+      if (seg <= 0) return;
+      const d = Math.floor(seg / 86400), h = Math.floor(seg / 3600) % 24, m = Math.floor(seg / 60) % 60;
+      titulo.textContent = abierto ? 'Te queda para participar' : 'Falta para el sorteo en vivo';
+      reloj.setAttribute('aria-label', titulo.textContent + ': ' + d + ' días, ' + h + ' horas y ' + m + ' minutos');
+      poner('d', d); poner('h', h); poner('m', m); poner('s', seg % 60);
+      digital.classList.remove('medio'); setTimeout(() => digital.classList.add('medio'), 500);
+      setTimeout(tic, 1000 - (ahora % 1000));
+    }
+    tic();
+  })();
+</script>
 </body>
 </html>
