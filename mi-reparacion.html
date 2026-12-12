@@ -98,6 +98,9 @@
   @media (prefers-reduced-motion: reduce) { .wa-flotante::before { animation: none; } }
   .wa-flotante svg { width: 32px; height: 32px; color: #fff; }
 </style>
+<!-- Sorteo de Navidad (se apaga solo: fecha en sorteo.js) -->
+<link rel="stylesheet" href="sorteo.css">
+<script src="sorteo.js"></script>
 <!-- Estadísticas de la web (LM Gestión) -->
 <script defer src="https://gestion.lmtecnologia.com.ar/w.js" data-empresa="e0008943-0c00-47f4-bc2d-b60e1de2942b"></script>
 </head>
@@ -141,6 +144,12 @@
     <button class="btn" id="enviar" type="submit">Ver el estado</button>
     <div class="mensaje" id="mensaje" role="status" aria-live="polite"></div>
   </form>
+
+  <a href="/sorteo" class="sorteo-tarjeta">
+    <img src="img/sorteo-iphone11.webp" alt="" width="418" height="970">
+    <span><b>Sorteo gratis de Navidad</b><small>Ganate un iPhone 11 y más premios. Hasta el 23/12</small></span>
+    <span class="ir">Participar</span>
+  </a>
 
   <div class="donde">
     ¿No tenés el comprobante o no te aparece?<br>

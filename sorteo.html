@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!--
+  Mobile Phone — Sorteo de Navidad (mobilephone.com.ar/sorteo)
+  Acá llevan la franja y las tarjetas de la web y del seguimiento de reparaciones.
+  El cierre se cambia en sorteo.js; las fechas que ve el cliente, en «.fechas» y en «.intro.terminado».
+-->
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorteo de Navidad — Mobile Phone</title>
+<meta name="description" content="Participá gratis hasta el 23/12 por un iPhone 11 reacondicionado con garantía, un Tecno Spark, un convertidor de TV y un vale de $50.000 en reparaciones.">
+<meta name="theme-color" content="#0B0B0B">
+<meta property="og:title" content="🎁 Sorteo de Navidad — Mobile Phone">
+<meta property="og:description" content="Ganate un iPhone 11, un Tecno Spark y más premios.">
+<meta property="og:image" content="https://mobilephone.com.ar/img/logo-completo.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="sorteo.js"></script>
+<style>
+  :root { --negro: #0B0B0B; --azul: #1677FF; --azul-osc: #0F5FD6; --acento: #5AA9FF; --display: 'Manrope', 'Montserrat', sans-serif; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background-color: var(--negro); color: #fff; font-family: 'Montserrat', sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased;
+    background-image: linear-gradient(rgba(22,119,255,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(22,119,255,.09) 1px, transparent 1px); background-size: 36px 36px; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 940px; margin: 0 auto; padding: 0 18px; }
+  .barra { background: #000; }
+  .barra .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .volver { color: #cfd3da; text-decoration: none; font-size: .92rem; padding: .5rem 0; }
+  .marca { display: inline-flex; align-items: center; gap: .5rem; }
+  .marca img:first-child { height: 30px; } .marca img:last-child { height: 14px; }
+
+  h1 { padding-top: 2.2rem; font-family: var(--display); font-weight: 800; font-size: clamp(3.4rem, 15vw, 6.4rem); line-height: .98; letter-spacing: -.04em; }
+  h1 span { display: block; width: fit-content; margin-top: .06em; padding: .02em .2em .08em; border-radius: .16em; background: var(--azul-osc); transform: rotate(-3deg); }
+  .intro { margin-top: 1.6rem; max-width: 34rem; font-size: 1.08rem; color: #d7dbe2; }
+  a:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+
+  .primero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; margin-top: 1.8rem; border: 2px solid #1d55a8; border-radius: 22px; background: #111317; overflow: hidden; }
+  .primero div { padding: 1.8rem; }
+  .puesto { display: block; font-weight: 700; font-size: .92rem; color: var(--acento); }
+  .primero h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2.1rem, 8vw, 3.5rem); line-height: 1.05; letter-spacing: -.03em; margin: .2rem 0 .6rem; }
+  .primero p { color: #c3c8d0; }
+  .primero figure { align-self: stretch; display: grid; place-items: center; padding: 1.4rem 1rem; background: #1a1d22; }
+  .primero img { display: block; height: 330px; width: auto; }
+  .premios { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .premios li { padding: 1.1rem 1.2rem; border-radius: 16px; background: #1a1d22; }
+  .premios h2 { font-family: var(--display); font-weight: 800; font-size: 1.3rem; line-height: 1.25; }
+  .premios p { font-size: .94rem; color: #c3c8d0; }
+
+  .participar { margin-top: 2.2rem; padding: 1.8rem; border-radius: 22px; background: #fff; color: #0B0B0B; }
+  .participar h2 { font-family: var(--display); font-weight: 800; font-size: 1.7rem; letter-spacing: -.02em; }
+  .pasos { list-style: none; counter-reset: p; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.2rem; }
+  .pasos li { counter-increment: p; display: flex; align-items: center; gap: .8rem; font-size: .92rem; line-height: 1.35; color: #3d434d; }
+  .pasos li::before { content: counter(p); flex: 0 0 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--azul-osc); color: #fff; font-family: var(--display); font-weight: 800; font-size: 1.25rem; }
+  .pasos b { display: block; color: #0B0B0B; font-family: var(--display); font-size: 1.12rem; }
+  .fechas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1.5rem; margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid #d9dde4; font-family: var(--display); font-weight: 800; font-size: 1.08rem; }
+  .fechas span:last-child { color: var(--azul-osc); }
+  .btn { display: flex; align-items: center; justify-content: center; min-height: 54px; margin-top: 1.3rem; padding: .8rem 1.6rem; border-radius: 14px; background: var(--azul-osc); color: #fff; font-family: var(--display); font-weight: 800; font-size: 1.08rem; text-decoration: none; }
+  .btn:hover { background: #0c4fb3; }
+
+  .bases { margin-top: 2.4rem; }
+  .bases h2 { font-family: var(--display); font-weight: 800; font-size: 1.3rem; }
+  .bases ul { margin: .8rem 0 0 1.1rem; color: #c3c8d0; font-size: .94rem; }
+  .bases li { margin-bottom: .45rem; }
+  footer { margin-top: 2.6rem; padding: 1.5rem 0 2.4rem; border-top: 1px solid #2a2d33; color: #a9afb9; font-size: .84rem; }
+  footer a { display: inline-block; padding: .3rem 0; }
+
+  .terminado, .sin-sorteo .vigente { display: none; }
+  .sin-sorteo .terminado { display: block; }
+  @media (max-width: 760px) {
+    .primero { grid-template-columns: 1.25fr 1fr; }
+    .primero div { padding: 1.2rem 1rem 1.2rem 1.2rem; }
+    .primero figure { padding: 1rem .6rem; }
+    .primero img { height: auto; width: 100%; max-width: 112px; }
+    .primero p { font-size: .92rem; }
+    .premios, .pasos { grid-template-columns: 1fr; }
+    .participar { padding: 1.4rem 1.2rem; }
+  }
+</style>
+<!-- Estadísticas de la web (LM Gestión) -->
+<script defer src="https://gestion.lmtecnologia.com.ar/w.js" data-empresa="e0008943-0c00-47f4-bc2d-b60e1de2942b"></script>
+</head>
+<body>
+<header class="barra"><div class="wrap">
+  <a href="/" class="volver">‹ Volver</a>
+  <a href="/" class="marca" aria-label="Mobile Phone"><img src="img/emblema.png" alt=""><img src="img/wordmark.png" alt="Mobile Phone"></a>
+</div></header>
+
+<main class="wrap">
+  <h1>Sorteo <span>Gratis</span></h1>
+  <p class="intro vigente">Esta Navidad sorteamos cuatro premios en vivo por Instagram. Participás sin comprar nada.</p>
+  <p class="intro terminado">La participación cerró el 23/12 a las 23:59. El sorteo es en vivo el 24/12 a las 12 del mediodía y los ganadores se anuncian en @mobilephone.ar.</p>
+
+  <section class="primero">
+    <div>
+      <span class="puesto">1.º premio</span>
+      <h2>iPhone 11</h2>
+      <p>Reacondicionado, con garantía de Mobile Phone.</p>
+    </div>
+    <figure><img src="img/sorteo-iphone11.webp" alt="iPhone 11 rojo visto de atrás" width="418" height="970"></figure>
+  </section>
+  <ul class="premios">
+    <li><span class="puesto">2.º premio</span><h2>Tecno Spark</h2><p>Nuevo, sin caja</p></li>
+    <li><span class="puesto">3.º premio</span><h2>Convertidor de TV</h2><p>Smart TV en tu tele</p></li>
+    <li><span class="puesto">4.º premio</span><h2>Vale de $50.000</h2><p>Para una reparación</p></li>
+  </ul>
+
+  <section class="participar vigente">
+    <h2>¿Cómo participar?</h2>
+    <ol class="pasos">
+      <li><span><b>Seguinos</b>@mobilephone.ar</span></li>
+      <li><span><b>Dale me gusta</b>a la publicación del sorteo</span></li>
+      <li><span><b>Etiquetá 2 amigos</b>en los comentarios</span></li>
+    </ol>
+    <p class="fechas"><span>Participá hasta el 23/12, 23:59</span><span>Sorteo en vivo 24/12, 12 del mediodía</span></p>
+    <a class="btn" href="https://www.instagram.com/mobilephone.ar/" target="_blank" rel="noopener">Participar en Instagram</a>
+  </section>
+
+  <section class="bases" id="bases">
+    <h2>Condiciones</h2>
+    <ul>
+      <li>Sin obligación de compra.</li>
+      <li>Para mayores de 18 años, residentes en Argentina.</li>
+      <li>Las bases completas están en las historias destacadas de @mobilephone.ar.</li>
+      <li>Sorteo no patrocinado ni administrado por Instagram.</li>
+      <li>La foto del iPhone 11 es ilustrativa; el color puede variar.</li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  Mobile Phone · Epecuén 645, Ingeniero Budge, Lomas de Zamora<br>
+  <a href="https://www.instagram.com/mobilephone.ar/" target="_blank" rel="noopener">@mobilephone.ar</a><br>
+  Foto del iPhone 11: Ahmadkurdi44, <a href="https://commons.wikimedia.org/wiki/File:IPhone_11_RED.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>, recortada.
+</div></footer>
+</body>
+</html>
